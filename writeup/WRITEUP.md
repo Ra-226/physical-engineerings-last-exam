@@ -1,10 +1,10 @@
-# A baseline audit of Physical-Engineering's Last Exam
+# Delivery versus correctness in Physical-Engineering's Last Exam
 
-Commit SHA: `a3cdad08409b070b56ec7b4436b969a66bd14ca7`
+Commit SHA: `871497417f7d0e53ab57b29590de58c9557f7024`
 
 Project Links repository: [Ra-226/physical-engineerings-last-exam](https://github.com/Ra-226/physical-engineerings-last-exam)
 
-**Finding:** zero scores in the public template have two different signatures: two tasks never exported the requested deliverable, while two supplied the required script but still failed. File-presence checks could help the first group; the second needs engineering-validity investigation. This entry reproduces the organizers' public Pi on Claude Opus 5.5 [submission template](https://github.com/physical-engineerings-last-exam/submission-template). The harness and its 29 development-task artifacts are unchanged. The score of 0.4912 below is the mean of historical rewards recorded in the template manifest, not a new run or an official score for this entry.
+**Our finding:** zero scores in the public Pi artifacts have two different signatures: two tasks never exported the requested deliverable, while two supplied the required script but still failed. We traced the four runs against the task requirements, analyzed an electrical-engineering case, and visualized the failure breakdown and published model-cost references. File-presence checks could help the first group; the second needs engineering-validity investigation. Our executable harness and 29 development-task artifacts come unchanged from the organizers' [Pi on Claude Opus 5.5 template](https://github.com/physical-engineerings-last-exam/submission-template). The score of 0.4912 below is the historical mean recorded in that template's manifest, not a new run or an official score for this entry.
 
 ## Finding and failure analysis
 
@@ -47,4 +47,4 @@ These are mean dev-set results at list-price equivalent token costs. They do not
 
 ## Reproducibility and scope
 
-The committed entry declares `google-cloud/claude-opus-5-5`. The 29 task folders and manifest came with the organizers' template. The official kit's `validate` and `artifacts` checks returned success in a Kaggle CPU Notebook. The artifact review counted 28 usable tasks and one empty task, and warned that the template artifacts were made with an earlier dev-set definition. Full `kit check` and live dev-set execution remain unverified for this copied entry. The baseline is therefore an initial submission candidate, with the missing-deliverable audit as the first measured improvement target.
+The committed entry declares `google-cloud/claude-opus-5-5`. The 29 task folders and manifest came with the organizers' template. The official kit's `validate` and `artifacts` checks returned success in a Kaggle CPU Notebook. The artifact review counted 28 usable tasks and one empty task, and warned that the template artifacts were made with an earlier dev-set definition. Full `kit check` and live dev-set execution remain unverified for this copy. Our submitted work is the artifact audit, engineering case analysis, and figures alongside the credited Pi harness; it does not claim a newly measured harness score.
