@@ -1,29 +1,18 @@
-# Submission template: Pi on Claude Opus 5.5
+# PLE Artifact Audit — first entry
 
-A working entry for the Physical-Engineering’s Last Exam harness competition: the [Pi](https://github.com/badlogic/pi-mono) coding agent calling `google-cloud/claude-opus-5-5`.
+This repository is a transparent first entry for Kaggle's [Physical-Engineering's Last Exam harness competition](https://www.kaggle.com/competitions/physical-engineerings-last-exam). The executable harness and 29 development-task artifacts come unchanged from the organizers' [Pi + Claude Opus 5.5 submission template](https://github.com/physical-engineerings-last-exam/submission-template). The contribution at this stage is an independent audit of the provided outputs and a documented plan for a measured harness revision.
 
-## Use it
+The historical template manifest records a mean reward of **0.491242** over 29 public dev tasks. That is not a new run or a live Kaggle score. Two zero-reward tasks exported no requested deliverable; two other zero-reward tasks submitted the required `solution.py` and need a separate engineering-validity investigation. The [Writeup and four figures](https://github.com/Ra-226/physical-engineerings-last-exam/tree/codex/writeup-assets/writeup) give the evidence and limits of these conclusions.
 
-1. Click **Use this template**. Public works. Make it private if you add a `.env` with API keys or want to keep your code to yourself, and install the [PLE-submission](https://github.com/apps/ple-submission) app on it.
-2. Clone it next to the competition repository and set `name` in `submission.yaml`.
-3. From the competition repository, check the entry and run the dev set (a `google-cloud` model needs a local proxy, see `docs/models.md`):
-   ```bash
-   uv run python -m kit check ../your-repo
-   uv run python eval/run.py ../your-repo     # writes artifacts/
-   ```
-4. Commit everything, `artifacts/` included, push, and submit the commit on the competition site.
+## Submission contents
 
-`artifacts/` already holds a dev-set run of Pi on Claude Opus 5.5 over all 29 dev tasks, so the template can be submitted unchanged. Once you change anything, `name` included, step 3 replaces it with your harness's run.
+- `submission.yaml`: `google-cloud/claude-opus-5-5`, plus pinned install and serve commands.
+- `serve.py`, `harness.py`, `taskbridge.py`, `task-tools.ts`: the organizers' WebSocket Pi harness and task-container bridge.
+- `artifacts/`: unpacked outputs and manifest from the organizers' 29-task dev run.
+- `LICENSE`: Apache 2.0.
 
-## Files
+The official kit's `validate` and `artifacts` checks completed successfully in a private Kaggle CPU Notebook. It reported 28 usable task folders and one empty one, with a warning that these artifacts came from an earlier dev-set definition. A complete Docker-based `kit check` and a fresh dev-set run have not yet been performed for this copy. README-only edits do not change executable harness behavior; the original artifacts remain untouched.
 
-| File | Purpose |
-|---|---|
-| `submission.yaml` | The model, and the install and start commands |
-| `serve.py` | The WebSocket endpoint: hands each task to `harness.solve` |
-| `harness.py` | Runs Pi on each task. Edit `NOTE` (prompt), `THINKING`, or `UNKNOWN_MODEL` (limits for a model Pi doesn't know) |
-| `task-tools.ts` | Points Pi's `read`, `write`, `edit` and `bash` tools at the task container |
-| `taskbridge.py` | The competition protocol |
-| `package.json`, `package-lock.json` | Pi 1.1.0 and every package it uses, pinned. To upgrade, edit `package.json`, run `npm install --package-lock-only`, commit both |
-| `artifacts/` | The dev-set artifacts the portal grades, one folder per dev task |
-| `AGENTS.md` | The full rules, for a coding agent working on your entry |
+## Next experiment
+
+Build a separate harness revision that creates a complete first deliverable early, reserves time to verify required paths and formats, and attempts one bounded repair when checks fail. Evaluate it on the same dev tasks before claiming a score gain or replacing this baseline. The two script-graded zeroes require a different investigation because the required script was present.
