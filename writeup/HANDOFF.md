@@ -15,7 +15,7 @@
 2. 标题建议：**Artifact audit of a Pi engineering agent: delivery versus correctness**。
 3. 副标题建议：**An independent failure analysis across 29 public PLE tasks**。
 4. 把 `cover.png` 上传到 **Media Gallery**，设为封面。
-5. 将 `PASTE_READY.md` 的正文粘贴进 Writeup。文中三个中文插图占位分别对应 `failure-breakdown.png`、`architecture.png`、`score-vs-cost.png`；通过页面插图功能上传对应图片并替换占位。不要把本地相对路径图片链接直接粘贴到 Kaggle。
+5. 将 `PASTE_READY.md` 的正文粘贴进 Writeup。文中三个中文插图标记分别对应 `failure-breakdown.png`、`architecture.png`、`score-vs-cost.png`；通过页面插图功能上传对应图片并替换标记。不要把本地相对路径图片链接直接粘贴到 Kaggle。
 6. 在 **Project Links** 单独添加 `https://github.com/Ra-226/physical-engineerings-last-exam`。正文开头已写 40 位 commit SHA；两者都要保留。
 7. 检查三张正文图、封面、表格和链接的预览，再点 **Submit**；确认页面显示已提交状态并保存 Writeup 地址。
 
