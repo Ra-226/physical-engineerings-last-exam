@@ -48,4 +48,3 @@ These are mean dev-set results at list-price equivalent token costs. They do not
 ## Reproducibility and scope
 
 The committed entry declares `google-cloud/claude-opus-5-5`. The 29 task folders and manifest came with the organizers' template. The official kit's `validate` and `artifacts` checks returned success in a Kaggle CPU Notebook. The artifact review counted 28 usable tasks and one empty task, and warned that the template artifacts were made with an earlier dev-set definition. Full `kit check` and live dev-set execution remain unverified for this copied entry. The baseline is therefore an initial submission candidate, with the missing-deliverable audit as the first measured improvement target.
-
